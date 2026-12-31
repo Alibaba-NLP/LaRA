@@ -23,14 +23,7 @@ def truncate_input(input, max_length, manner="middle"):
     if len(input) <= max_length:
         return input
     if manner == "sc":
-        num_parts = math.ceil(len(input) / max_length)
-        all_parts = []
-        for i in range(num_parts):
-            if i < (num_parts - 1):
-                all_parts.append(input[i * max_length : (i + 1) * max_length])
-            else:
-                all_parts.append(input[i * max_length :])
-        return all_parts
+        return [input[i:i + max_length] for i in range(0, len(input), max_length)]
     if manner == "middle":
         return input[0 : max_length // 2] + input[-max_length // 2 :]
     else:
